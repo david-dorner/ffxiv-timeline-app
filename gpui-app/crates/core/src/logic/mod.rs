@@ -1,0 +1,39 @@
+//! Pure UI logic: helpers, derived-state computations and state shapes with no
+//! rendering dependency. One module per UI concern (snake_case), plus modules
+//! extracted from view bodies.
+
+pub mod ability_color;
+pub mod boss_import;
+pub mod boss_label_packing;
+pub mod boss_lane;
+pub mod boss_panel;
+pub mod canvas;
+pub mod damage_chip;
+pub mod field_draft;
+pub mod job_picker;
+pub mod jobs_by_role;
+pub mod js_format;
+pub mod locale;
+pub mod mit_bar;
+pub mod mit_bar_geometry;
+pub mod mit_lane_order;
+pub mod mit_sub_lane;
+pub mod modal_state;
+pub mod parse_number;
+pub mod phases_panel;
+pub mod role_color;
+pub mod roster_panel;
+pub mod ruler;
+pub mod share_image;
+pub mod share_markdown;
+pub mod share_modal;
+pub mod simple_grid;
+pub mod simple_grid_empty_row;
+pub mod simple_grid_mit_picker;
+pub mod simple_grid_placement;
+pub mod simple_grid_projection;
+pub mod target_picker;
+pub mod timeline_constants;
+pub mod update_check;
+pub mod view_state;
+pub mod wizard_roster;

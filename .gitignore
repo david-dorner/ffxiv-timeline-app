@@ -31,3 +31,15 @@ src-tauri/gen
 ### OS
 .DS_Store
 Thumbs.db
+
+### Previous web version (kept locally for reference)
+/src/
+/src-tauri/
+/index.html
+/package.json
+/package-lock.json
+/tsconfig.json
+/tsconfig.node.json
+/vite.config.ts
+/biome.json
+/.husky/
