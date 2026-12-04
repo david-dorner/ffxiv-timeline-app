@@ -1,0 +1,630 @@
+//! The 8-slot roster strip above the editor.
+//!
+//! Entry: `cx.new(|cx| RosterPanel::new(window, cx))` (the first row of the app body: full
+//! width, auto height).
+//!
+//! The Job picker popover is a `deferred` child so it paints over the editor below (see
+//! `job_picker.rs`).
+
+use std::{cell::Cell, collections::HashMap, rc::Rc};
+
+use gpui::{
+    deferred, div, prelude::*, px, Bounds, Context, Entity, FocusHandle, FontWeight, Hsla,
+    IntoElement, Render, SharedString, Subscription, Window,
+};
+use gpui_component::tooltip::Tooltip;
+
+use ffxiv_timeline_core::{
+    domain::types::JobOrUnset,
+    logic::{
+        role_color::job_color as role_hex,
+        roster_panel::{
+            anchor_right, committed_hp, format_hp, hover_glyph, hp_field_label, hp_in_range,
+            mit_count_by_slot, move_label, move_target, refocus_dir, slot_name, trigger_label,
+            visibility_text, visibility_title, MoveDir,
+        },
+    },
+};
+
+use crate::{
+    app::state::{AppState, ModalKind},
+    ui::{
+        anim::hover_reveal_opacity,
+        buttons::ButtonClass,
+        controls::{ButtonLook, CssButton},
+        fields::{DraftEvent, FieldLook, NumberField},
+        focus::css_outline,
+        icons::{icon_inherit, IconName},
+        panels::{
+            job_picker::{JobPicker, JobPickerProps},
+            target_picker::{track_bounds, PressBounds},
+        },
+        shared::{observe_state, JobIcon},
+        text::letter_spaced_upper,
+        theme::{self, rgb_hex},
+    },
+};
+
+const SLOTS: usize = 8;
+
+pub struct RosterPanel {
+    state: Entity<AppState>,
+    /// One HP field per slot.
+    hp_fields: Vec<Entity<NumberField>>,
+    /// The slot whose Job picker is open and its view.
+    picker: Option<(usize, Entity<JobPicker>)>,
+    trigger_bounds: Vec<PressBounds>,
+    trigger_focus: Vec<FocusHandle>,
+    /// Focus of each slot row, to tell when focus is inside it.
+    slot_focus: Vec<FocusHandle>,
+    /// Reorder arrows by slot id.
+    arrow_focus: HashMap<String, [FocusHandle; 2]>,
+    trigger_hover: [bool; SLOTS],
+    slot_hover: [bool; SLOTS],
+    /// The reorder pill hangs below the slot, so hovering it is tracked separately
+    /// from hovering the slot's own box.
+    pill_hover: [bool; SLOTS],
+    _subs: Vec<Subscription>,
+}
+
+impl RosterPanel {
+    pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let (state, sub) = observe_state(cx);
+        let mut subs = vec![sub];
+        let hp_fields: Vec<Entity<NumberField>> = (0..SLOTS)
+            .map(|i| {
+                let field = cx.new(|cx| {
+                    NumberField::new_number(
+                        committed_hp(None),
+                        Some(|n| format_hp(*n)),
+                        FieldLook::Dense,
+                        window,
+                        cx,
+                    )
+                    .validate(|n| hp_in_range(*n))
+                    .on_clear()
+                });
+                subs.push(
+                    cx.subscribe_in(&field, window, move |this, field, ev, window, cx| {
+                        this.on_hp_event(i, field, ev, window, cx);
+                    }),
+                );
+                field
+            })
+            .collect();
+        Self {
+            state,
+            hp_fields,
+            picker: None,
+            trigger_bounds: (0..SLOTS)
+                .map(|_| Rc::new(Cell::new(Bounds::default())))
+                .collect(),
+            trigger_focus: (0..SLOTS).map(|_| cx.focus_handle()).collect(),
+            slot_focus: (0..SLOTS).map(|_| cx.focus_handle()).collect(),
+            arrow_focus: HashMap::new(),
+            trigger_hover: [false; SLOTS],
+            slot_hover: [false; SLOTS],
+            pill_hover: [false; SLOTS],
+            _subs: subs,
+        }
+    }
+
+    /// A committed HP value sets the slot's HP; clearing the field resets it to the default.
+    fn on_hp_event(
+        &mut self,
+        i: usize,
+        field: &Entity<NumberField>,
+        event: &DraftEvent<f64>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let hp = match event {
+            DraftEvent::Commit(v) => Some(*v),
+            DraftEvent::Clear => None,
+        };
+        self.state.update(cx, |s, cx| {
+            s.edit(cx, |store, ctx| {
+                store.set_slot_hp(i, hp, ctx.job_hp_defaults)
+            });
+        });
+        // The store clamps; show what it kept.
+        let kept = self
+            .state
+            .read(cx)
+            .timeline()
+            .and_then(|t| t.roster.get(i).map(|s| committed_hp(s.hp)));
+        if let Some(kept) = kept {
+            field.update(cx, |f, cx| f.set_value(kept, window, cx));
+        }
+    }
+
+    fn close_picker(&mut self, cx: &mut Context<Self>) {
+        if self.picker.take().is_some() {
+            cx.notify();
+        }
+    }
+
+    /// The trigger click: opens the Job picker of slot `i`, or closes it when already open.
+    fn toggle_picker(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
+        if matches!(self.picker, Some((open, _)) if open == i) {
+            self.close_picker(cx);
+            return;
+        }
+        let Some(timeline) = self.state.read(cx).timeline() else {
+            return;
+        };
+        let Some(slot) = timeline.roster.get(i) else {
+            return;
+        };
+        let mit_counts = mit_count_by_slot(&timeline.mitigation_instances);
+        let this = cx.weak_entity();
+        let state = self.state.clone();
+        let exclude = self.trigger_bounds[i].clone();
+        let props = JobPickerProps {
+            current_job: slot.job,
+            slot_index: i,
+            current_name: slot.name_label.clone(),
+            mit_count: mit_counts.get(&slot.id).copied().unwrap_or(0),
+            anchor_right: anchor_right(i, timeline.roster.len()),
+            on_pick: {
+                let (this, state) = (this.clone(), state.clone());
+                Rc::new(move |job, _, cx| {
+                    state.update(cx, |s, cx| {
+                        s.edit(cx, |store, ctx| {
+                            store.set_slot_job(i, job, ctx.job_hp_defaults)
+                        });
+                    });
+                    this.update(cx, |r, cx| r.close_picker(cx)).ok();
+                })
+            },
+            on_rename: {
+                let state = state.clone();
+                Rc::new(move |name: String, _, cx| {
+                    state.update(cx, |s, cx| {
+                        s.edit(cx, |store, _| store.set_slot_label(i, Some(&name)));
+                    });
+                })
+            },
+            on_close: {
+                let this = this.clone();
+                Rc::new(move |_, cx| {
+                    this.update(cx, |r, cx| r.close_picker(cx)).ok();
+                })
+            },
+        };
+        let picker = cx.new(|cx| JobPicker::new(props, window, cx).exclude_press(exclude));
+        self.picker = Some((i, picker));
+        cx.notify();
+    }
+
+    /// The arrow click: reorder, then focus follows the moved slot.
+    fn move_slot(
+        &mut self,
+        i: usize,
+        slot_id: &str,
+        dir: MoveDir,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(to) = move_target(i, dir, SLOTS) else {
+            return;
+        };
+        self.close_picker(cx);
+        self.state.update(cx, |s, cx| {
+            s.edit(cx, |store, _| store.reorder_slot(i, to));
+        });
+        let focus_dir = refocus_dir(to, dir, SLOTS);
+        if let Some(handles) = self.arrow_focus.get(slot_id) {
+            let handle = &handles[usize::from(focus_dir == MoveDir::Right)];
+            window.focus(handle, cx);
+        }
+    }
+
+    fn arrow_handles(&mut self, slot_id: &str, cx: &mut Context<Self>) -> [FocusHandle; 2] {
+        self.arrow_focus
+            .entry(slot_id.to_string())
+            .or_insert_with(|| [cx.focus_handle(), cx.focus_handle()])
+            .clone()
+    }
+}
+
+/// The colour's luma as a gray of the same alpha.
+fn gray(color: Hsla) -> Hsla {
+    let c = color.to_rgb();
+    let luma = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+    gpui::Rgba {
+        r: luma,
+        g: luma,
+        b: luma,
+        a: c.a,
+    }
+    .into()
+}
+
+/// Fill of the reorder pill and the hover badge.
+fn badge_bg() -> Hsla {
+    theme::black_a(0.85)
+}
+
+impl Render for RosterPanel {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let _perf = crate::ui::perf::scope("RosterPanel");
+        let Some(timeline) = self.state.read(cx).timeline() else {
+            return div().into_any_element();
+        };
+        let hidden: Vec<bool> = {
+            let view = self.state.read(cx).view();
+            timeline
+                .roster
+                .iter()
+                .map(|s| view.lanes.is_hidden(&s.id))
+                .collect()
+        };
+        let state = self.state.clone();
+
+        let header = div()
+            .flex()
+            .items_center()
+            .justify_start()
+            .gap(theme::rem(0.75))
+            .mb(theme::rem(0.4))
+            .child(
+                div()
+                    .text_color(rgb_hex(theme::TEXT_MUTED))
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .child(letter_spaced_upper(
+                        window,
+                        "Roster",
+                        0.05,
+                        1.0,
+                        FontWeight::SEMIBOLD,
+                    )),
+            )
+            .child(
+                CssButton::new(
+                    "roster-job-defaults",
+                    ButtonLook::Class(ButtonClass::RosterHeaderLink),
+                )
+                .child(
+                    div()
+                        .group("roster-job-defaults-label")
+                        .flex()
+                        .items_center()
+                        .gap(theme::rem(0.3))
+                        .child(
+                            icon_inherit(IconName::Gear, px(13.))
+                                .text_color(rgb_hex(theme::TEXT_LINK).opacity(0.85))
+                                .group_hover("roster-job-defaults-label", |s| {
+                                    s.text_color(rgb_hex(theme::TEXT_MENU_HOVER).opacity(0.85))
+                                }),
+                        )
+                        .child("Configure job HP defaults"),
+                )
+                .on_click({
+                    let state = state.clone();
+                    move |_, _, cx| {
+                        state.update(cx, |s, cx| s.open_modal(ModalKind::JobDefaults, cx));
+                    }
+                }),
+            );
+
+        let mut list = div()
+            .grid()
+            .grid_cols(SLOTS as u16)
+            .gap(theme::rem(0.5))
+            .w_full();
+        for (i, slot) in timeline.roster.iter().enumerate() {
+            let is_unset = slot.job == JobOrUnset::Unset;
+            let is_hidden = hidden[i];
+            let picker_open = matches!(self.picker, Some((open, _)) if open == i);
+            let name = slot_name(slot);
+            let slot_id = slot.id.clone();
+
+            // Skip the job colour when hidden so the muted background wins.
+            let bg = if is_unset {
+                rgb_hex(theme::BG_PANEL)
+            } else if is_hidden {
+                rgb_hex(theme::BG_BUTTON)
+            } else {
+                theme::parse_hex_color(role_hex(slot.job))
+                    .unwrap_or_else(|| rgb_hex(theme::ROLE_UNSET))
+            };
+            let bg = if is_hidden { gray(bg) } else { bg };
+            let opacity = if picker_open {
+                1.0
+            } else if is_hidden {
+                0.55
+            } else if is_unset {
+                0.6
+            } else {
+                1.0
+            };
+
+            let trigger_hover = self.trigger_hover[i];
+            let trigger_focus = self.trigger_focus[i].clone();
+            let trigger_focused =
+                trigger_focus.is_focused(window) && window.last_input_was_keyboard();
+            let glyph_alpha = hover_reveal_opacity(
+                ("roster-glyph", i),
+                trigger_hover || trigger_focused,
+                window,
+                cx,
+            );
+            let trigger = div()
+                .id(("roster-slot-trigger", i))
+                .track_focus(&trigger_focus.tab_stop(true))
+                .relative()
+                .flex()
+                .flex_1()
+                .min_w_0()
+                .items_center()
+                .justify_start()
+                .gap(theme::rem(0.5))
+                .rounded(px(theme::RADIUS_SM))
+                .cursor_pointer()
+                .hover(|s| s.bg(theme::white_a(0.07)))
+                .on_hover(cx.listener(move |this, hovered: &bool, _, cx| {
+                    this.trigger_hover[i] = *hovered;
+                    cx.notify();
+                }))
+                // The picker excludes this trigger's bounds from its outside-press handler,
+                // so the press does not close the popover before this click toggles it.
+                .child(track_bounds(self.trigger_bounds[i].clone()))
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    this.toggle_picker(i, window, cx);
+                }))
+                .tooltip({
+                    let label = SharedString::from(trigger_label(i, slot));
+                    move |window, cx| Tooltip::new(label.clone()).build(window, cx)
+                })
+                .child(
+                    JobIcon::new(("roster-icon", i), slot.job)
+                        .size(px(28.))
+                        .title(name.clone()),
+                )
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .min_w_0()
+                        .text_size(theme::rem(0.75))
+                        .line_height(theme::line_height(0.0, 0.75))
+                        .child(
+                            div()
+                                .text_color(rgb_hex(theme::TEXT))
+                                .truncate()
+                                .child(name.clone()),
+                        ),
+                )
+                .child(
+                    div()
+                        .absolute()
+                        .top(px(-6.))
+                        .right(px(-6.))
+                        .size(px(16.))
+                        .rounded_full()
+                        .bg(badge_bg())
+                        .border_1()
+                        .border_color(theme::white_a(0.35))
+                        .text_color(rgb_hex(theme::TEXT_STRONG))
+                        .text_size(theme::rem(0.75))
+                        .font_weight(FontWeight::BOLD)
+                        .line_height(gpui::relative(1.0))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .opacity(glyph_alpha)
+                        .child(hover_glyph(slot.job)),
+                )
+                .when(trigger_focused, |d| {
+                    d.child(css_outline(
+                        2.0,
+                        rgb_hex(theme::SELECTION),
+                        2.0,
+                        theme::RADIUS_SM,
+                    ))
+                });
+
+            // HP field of the slot.
+            let hp_label = hp_field_label(i);
+            let committed = committed_hp(slot.hp);
+            let hp_field = &self.hp_fields[i];
+            if !is_unset && *hp_field.read(cx).value() != committed {
+                hp_field.update(cx, |f, cx| f.set_value(committed, window, cx));
+            }
+            let hp_input = if is_unset {
+                // A disabled look-alike showing the default HP, not editable.
+                div()
+                    .w(theme::rem(3.5))
+                    .px(theme::rem(0.35))
+                    .py(theme::rem(0.15))
+                    .rounded(px(theme::RADIUS_SM))
+                    .border_1()
+                    .border_color(theme::white_a(0.15))
+                    .bg(theme::black_a(0.35))
+                    .text_color(rgb_hex(0xf0f0f0))
+                    .text_size(theme::rem(0.7))
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .line_height(px(12.))
+                    .text_center()
+                    .font_family("Arial")
+                    .child(format_hp(committed))
+                    .into_any_element()
+            } else {
+                div()
+                    .font_family("Arial")
+                    .child(hp_field.clone())
+                    .into_any_element()
+            };
+            let hp_focus = hp_field.read(cx).input().clone();
+            let hp = div()
+                .id(("slot-hp-field", i))
+                .flex()
+                .flex_none()
+                .items_center()
+                .gap(theme::rem(0.25))
+                .when(is_unset, |d| d.opacity(0.4).cursor_not_allowed())
+                .when(!is_unset, |d| d.cursor_text())
+                .tooltip({
+                    let label = SharedString::from(hp_label);
+                    move |window, cx| Tooltip::new(label.clone()).build(window, cx)
+                })
+                .child(
+                    div()
+                        .id(("slot-hp-prefix", i))
+                        .text_color(rgb_hex(theme::TEXT_CAPTION))
+                        .text_size(theme::rem(0.65))
+                        .line_height(theme::line_height(0.0, 0.65))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child(letter_spaced_upper(
+                            window,
+                            "HP:",
+                            0.04,
+                            0.65,
+                            FontWeight::SEMIBOLD,
+                        ))
+                        // Pressing the prefix focuses the input.
+                        .on_click(move |_, window, cx| {
+                            if !is_unset {
+                                window.focus(&gpui::Focusable::focus_handle(&hp_focus, cx), cx);
+                            }
+                        }),
+                )
+                .child(hp_input);
+
+            let visibility = CssButton::new(
+                ("slot-visibility", i),
+                ButtonLook::Class(ButtonClass::SlotVisibility),
+            )
+            .label(visibility_text(is_hidden))
+            .tooltip(visibility_title(is_hidden))
+            .on_click({
+                let (state, slot_id) = (state.clone(), slot_id.clone());
+                move |_, _, cx| {
+                    state.update(cx, |s, cx| {
+                        s.update_view(cx, |v| v.lanes.toggle_slot(&slot_id));
+                    });
+                }
+            });
+
+            // Reorder pill: revealed on slot hover or focus within the slot.
+            let [left_focus, right_focus] = self.arrow_handles(&slot.id, cx);
+            let shown = self.slot_hover[i]
+                || self.pill_hover[i]
+                || self.slot_focus[i].contains_focused(window, cx);
+            let pill_alpha = hover_reveal_opacity(("roster-reorder", i), shown, window, cx);
+            let arrow = |dir: MoveDir, handle: FocusHandle, window: &Window| {
+                let disabled = move_target(i, dir, SLOTS).is_none();
+                let focused = handle.is_focused(window) && window.last_input_was_keyboard();
+                let slot_id = slot_id.clone();
+                div()
+                    .id((
+                        "roster-slot-move",
+                        i * 2 + usize::from(dir == MoveDir::Right),
+                    ))
+                    .track_focus(&handle.tab_stop(!disabled))
+                    .relative()
+                    .flex()
+                    .flex_none()
+                    .items_center()
+                    .justify_center()
+                    .size(px(16.))
+                    .rounded(px(theme::RADIUS_SM))
+                    .text_color(rgb_hex(theme::TEXT_STRONG))
+                    .text_size(theme::rem(0.6))
+                    .line_height(gpui::relative(1.0))
+                    .tooltip({
+                        let label = SharedString::from(move_label(slot, dir));
+                        move |window, cx| Tooltip::new(label.clone()).build(window, cx)
+                    })
+                    .when(disabled, |d| d.opacity(0.35))
+                    .when(!disabled, |d| {
+                        d.cursor_pointer()
+                            .hover(|s| s.bg(theme::white_a(0.15)))
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                this.move_slot(i, &slot_id, dir, window, cx);
+                            }))
+                    })
+                    .child(dir.glyph())
+                    .when(focused, |d| {
+                        d.child(css_outline(
+                            2.0,
+                            rgb_hex(theme::SELECTION),
+                            1.0,
+                            theme::RADIUS_SM,
+                        ))
+                    })
+            };
+            let pill = div()
+                .id(("roster-reorder-pill", i))
+                .absolute()
+                .bottom(px(-10.))
+                .left(gpui::relative(0.5))
+                .ml(px(-21.))
+                .flex()
+                .gap(px(2.))
+                .px(px(3.))
+                .py(px(1.))
+                .rounded_full()
+                .bg(badge_bg())
+                .border_1()
+                .border_color(theme::white_a(0.35))
+                .opacity(pill_alpha)
+                // Painted above the sibling slots.
+                .occlude()
+                .on_hover(cx.listener(move |this, hovered: &bool, _, cx| {
+                    this.pill_hover[i] = *hovered;
+                    cx.notify();
+                }))
+                .child(arrow(MoveDir::Left, left_focus, window))
+                .child(arrow(MoveDir::Right, right_focus, window));
+            // The pill overhangs the strip: draw it in the top layer so the editor area below
+            // does not cover it.
+            let pill = deferred(pill).with_priority(5);
+
+            let li = div()
+                .id(("roster-slot", i))
+                .track_focus(&self.slot_focus[i])
+                .relative()
+                .flex()
+                .items_center()
+                .gap(theme::rem(0.5))
+                .min_w_0()
+                .px(theme::rem(0.5))
+                .py(theme::rem(0.35))
+                .rounded(px(theme::RADIUS_MD))
+                .bg(bg)
+                .opacity(opacity)
+                .on_hover(cx.listener(move |this, hovered: &bool, _, cx| {
+                    this.slot_hover[i] = *hovered;
+                    cx.notify();
+                }))
+                .child(trigger)
+                .child(hp)
+                .child(visibility)
+                .child(pill)
+                .when_some(
+                    self.picker
+                        .as_ref()
+                        .filter(|(open, _)| *open == i)
+                        .map(|(_, p)| p.clone()),
+                    |d, picker| d.child(picker),
+                );
+            list = list.child(li);
+        }
+
+        div()
+            .relative()
+            .flex()
+            .flex_col()
+            .flex_none()
+            .px(theme::rem(1.0))
+            .py(theme::rem(0.5))
+            .border_b_1()
+            .border_color(rgb_hex(theme::BORDER))
+            .bg(rgb_hex(theme::BG_STRIP))
+            .child(header)
+            .child(list)
+            .into_any_element()
+    }
+}
