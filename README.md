@@ -27,9 +27,9 @@ The Canvas view shows mitigation coverage on the timeline as you place it.
 
 The Simple view gives a compact overview of the mitigation plan, and can be exported as an image, optionally limited to a single phase.
 
-![A PNG export of the first phase of a timeline, one row per boss ability and one column per job](docs/screenshot-export.png)
+![The Simple view of FFXIV Timeline Reborn, one row per boss ability and one column per job](docs/screenshot-simple.png)
 
-*An image export restricted to a single phase.*
+*The Simple view: every boss ability as a row, with each job's mitigation in its column.*
 
 ### Available mitigations
 
