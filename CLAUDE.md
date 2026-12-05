@@ -58,7 +58,15 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## 5. Verify Before Declaring Done
 
-Before reporting a task as complete, run `npx biome check .` and resolve every issue (both lint and format). A passing typecheck and test run is not enough — Biome catches a11y and style regressions that the compiler won't.
+The project is a Rust workspace (`crates/core` for the domain, data and persistence; `crates/app` for the GPUI desktop app). Before reporting a task as complete, run the same gates as CI and resolve every issue:
+
+```
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+```
+
+For UI changes, also build (`cargo build --release -p ffxiv-timeline`) and look at the result in the running app. A passing test run says nothing about layout, contrast or alignment. For small, local changes, the tests of the touched crate plus clippy are enough; run the full gates before a commit or release.
 
 ## 6. Use the Glossary
 

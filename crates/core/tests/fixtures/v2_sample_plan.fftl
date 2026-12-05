@@ -1,0 +1,1002 @@
+{
+  "schema_version": 2,
+  "kind": "timeline",
+  "metadata": {
+    "name": "Sample Savage Timeline",
+    "boss_name": "Test Dummy Prime",
+    "fight_duration_sec": 360,
+    "pre_pull_duration_sec": 10,
+    "created_at": "2026-12-04T01:29:22.168Z",
+    "updated_at": "2026-12-04T01:29:22.175Z"
+  },
+  "roster": [
+    {
+      "id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "job": "PLD",
+      "name_label": "MT",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "job": "WAR",
+      "name_label": "OT",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "job": "WHM",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "job": "SCH",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "job": "AST",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "1f44e24b-2678-465c-8c59-b4607b5a84ce",
+      "job": "MNK",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "2daee2b3-4b74-4e74-b5f0-4ebf630d2f1c",
+      "job": "BRD",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "a12e2568-e9da-4882-a1fd-370756195dc5",
+      "job": "PCT",
+      "hp": 100000,
+      "hp_manual": false
+    }
+  ],
+  "boss_ability_types": [
+    {
+      "id": "6e7c07e7-9255-46c8-8190-30e89d6667e9",
+      "name": "Void Cleave",
+      "base_damage": 120000,
+      "damage_type": "physical",
+      "target_pattern": "targeted",
+      "boss_targetable": true,
+      "description": "Tank buster."
+    },
+    {
+      "id": "fcd9b9a7-1a08-4c22-8b33-adf2cacf259e",
+      "name": "Crimson Fang",
+      "base_damage": 95000,
+      "damage_type": "physical",
+      "target_pattern": "targeted",
+      "boss_targetable": true
+    },
+    {
+      "id": "05dc5b68-5eb0-4b15-a52f-679eb94b4e05",
+      "name": "Gravity Well",
+      "base_damage": 60000,
+      "damage_type": "magical",
+      "target_pattern": "stack",
+      "boss_targetable": true,
+      "description": "Stack marker."
+    },
+    {
+      "id": "5898a125-1d4d-4b90-aaa8-46815efe0baf",
+      "name": "Cataclysm",
+      "base_damage": 140000,
+      "damage_type": "magical",
+      "target_pattern": "raidwide",
+      "boss_targetable": true,
+      "description": "Big raidwide."
+    },
+    {
+      "id": "774534bb-7f62-4441-a08d-4e743126a640",
+      "name": "Aether Pulse",
+      "base_damage": 80000,
+      "damage_type": "magical",
+      "target_pattern": "raidwide",
+      "boss_targetable": true
+    },
+    {
+      "id": "411cab6c-cb48-43c1-ab02-f7acdd795d3f",
+      "name": "Soul Rend",
+      "base_damage": 70000,
+      "damage_type": "unaspected",
+      "target_pattern": "raidwide",
+      "boss_targetable": true
+    },
+    {
+      "id": "6e98a45a-05ed-41c4-ae8c-f8154ded4783",
+      "name": "Umbral Spear",
+      "base_damage": 110000,
+      "damage_type": "physical",
+      "target_pattern": "targeted",
+      "boss_targetable": true
+    },
+    {
+      "id": "3f5e2069-1194-4a24-86bf-b5fdefc704c8",
+      "name": "Frost Nova",
+      "base_damage": 55000,
+      "damage_type": "magical",
+      "target_pattern": "raidwide",
+      "boss_targetable": true
+    },
+    {
+      "id": "f17e3a65-746e-4dc9-a712-9ad119c58873",
+      "name": "Heavy Slam",
+      "base_damage": 100000,
+      "damage_type": "physical",
+      "target_pattern": "stack",
+      "boss_targetable": true
+    },
+    {
+      "id": "2f7be45b-a878-4b18-9dae-973655c5c2fb",
+      "name": "Null Wave",
+      "base_damage": 40000,
+      "damage_type": "unaspected",
+      "target_pattern": "stack",
+      "boss_targetable": true
+    },
+    {
+      "id": "c399e200-9c69-4461-b7cf-0e822cdf3541",
+      "name": "Tether Burst",
+      "base_damage": 65000,
+      "damage_type": "unaspected",
+      "target_pattern": "targeted",
+      "boss_targetable": true
+    },
+    {
+      "id": "20d5dd41-e7f5-402d-adbf-b8fb7869f631",
+      "name": "Flare Storm",
+      "base_damage": 75000,
+      "damage_type": "magical",
+      "target_pattern": "raidwide",
+      "boss_targetable": true
+    },
+    {
+      "id": "a5885446-5baf-4026-8dde-b741c9536fa7",
+      "name": "Shadow Lash",
+      "base_damage": 90000,
+      "damage_type": "physical",
+      "target_pattern": "raidwide",
+      "boss_targetable": true
+    },
+    {
+      "id": "5d1e677a-ab5a-499c-ab2c-62a5dd3a64af",
+      "name": "Sundering Light",
+      "base_damage": 130000,
+      "damage_type": "magical",
+      "target_pattern": "targeted",
+      "boss_targetable": true
+    },
+    {
+      "id": "ae1ab799-d419-454b-b527-13d05cb6c649",
+      "name": "Phase Shift",
+      "base_damage": 85000,
+      "damage_type": "magical",
+      "target_pattern": "raidwide",
+      "boss_targetable": false,
+      "description": "Boss untargetable."
+    }
+  ],
+  "boss_ability_instances": [
+    {
+      "id": "b898d690-6a33-4651-8e13-a5fdbe2e2281",
+      "type_id": "6e7c07e7-9255-46c8-8190-30e89d6667e9",
+      "effect_time": 15,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "70aac204-c5ab-4cad-9cdd-231bd3944eea",
+      "type_id": "5898a125-1d4d-4b90-aaa8-46815efe0baf",
+      "effect_time": 30,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [
+        "b1f13cd4-2c22-4766-9176-ea2b32365829"
+      ],
+      "observed_damage": []
+    },
+    {
+      "id": "0903f02b-c357-4fb3-9468-4931f0314c2d",
+      "type_id": "774534bb-7f62-4441-a08d-4e743126a640",
+      "effect_time": 44,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "d8054d75-065a-4d3c-be67-fa2e9d7398ff",
+      "type_id": "6e7c07e7-9255-46c8-8190-30e89d6667e9",
+      "effect_time": 47,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "no_full_heal_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "observed_damage": []
+    },
+    {
+      "id": "83550bc7-3910-4a56-9504-6e5227427e27",
+      "type_id": "fcd9b9a7-1a08-4c22-8b33-adf2cacf259e",
+      "effect_time": 47,
+      "target_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "05bed50d-14a3-4727-8901-2f60ae3f5edc",
+      "type_id": "05dc5b68-5eb0-4b15-a52f-679eb94b4e05",
+      "effect_time": 62,
+      "target_slot_ids": [
+        "eed9cf4a-fa4d-458c-97cb-7b310f09b178"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "7a19b1f0-43c6-4c27-936b-3739046b7444",
+      "type_id": "411cab6c-cb48-43c1-ab02-f7acdd795d3f",
+      "effect_time": 78,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "e53376a2-39d9-44c9-a70b-bac02a0e4904",
+      "type_id": "3f5e2069-1194-4a24-86bf-b5fdefc704c8",
+      "effect_time": 90,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "a354d41f-103c-4968-b258-a3c07c0bdabd",
+      "type_id": "f17e3a65-746e-4dc9-a712-9ad119c58873",
+      "effect_time": 104,
+      "target_slot_ids": [
+        "b1f13cd4-2c22-4766-9176-ea2b32365829"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "73a888a7-34fd-4999-8cb4-d6be93e1be92",
+      "type_id": "2f7be45b-a878-4b18-9dae-973655c5c2fb",
+      "effect_time": 112,
+      "target_slot_ids": [
+        "1f44e24b-2678-465c-8c59-b4607b5a84ce"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "d26b001c-9ddd-47bb-9ba3-dbd6fa38ee9e",
+      "type_id": "c399e200-9c69-4461-b7cf-0e822cdf3541",
+      "effect_time": 120,
+      "target_slot_ids": [
+        "b1f13cd4-2c22-4766-9176-ea2b32365829",
+        "9b54ef70-5d00-443d-845a-ed9e4d827dd4"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "f3bf00f1-5c94-4600-8a81-bf3ed6bc3dde",
+      "type_id": "20d5dd41-e7f5-402d-adbf-b8fb7869f631",
+      "effect_time": 128,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "6f6c1161-8b82-4355-a729-d379b6d99f7c",
+      "type_id": "a5885446-5baf-4026-8dde-b741c9536fa7",
+      "effect_time": 140,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "0585f599-b479-4414-a9bf-b50b46f64dd6",
+      "type_id": "05dc5b68-5eb0-4b15-a52f-679eb94b4e05",
+      "effect_time": 140,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "d6254ae5-9c49-4282-95af-65a00c98eab2",
+      "type_id": "5d1e677a-ab5a-499c-ab2c-62a5dd3a64af",
+      "effect_time": 150,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+        "2daee2b3-4b74-4e74-b5f0-4ebf630d2f1c"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "7ac74261-30e1-43d8-b609-d54e8deddc02",
+      "type_id": "6e98a45a-05ed-41c4-ae8c-f8154ded4783",
+      "effect_time": 160,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "9332b5da-28cc-422b-bd02-78c9a4577f59",
+      "type_id": "5898a125-1d4d-4b90-aaa8-46815efe0baf",
+      "effect_time": 175,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "e24f6465-3343-437c-bd62-184e1b3e1277",
+      "type_id": "774534bb-7f62-4441-a08d-4e743126a640",
+      "effect_time": 190,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "71f35450-1bcd-4166-86f8-ce0459bdd759",
+      "type_id": "6e7c07e7-9255-46c8-8190-30e89d6667e9",
+      "effect_time": 198,
+      "target_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "no_full_heal_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "observed_damage": []
+    },
+    {
+      "id": "81a23eb6-1f02-44a8-952c-09824915ef71",
+      "type_id": "fcd9b9a7-1a08-4c22-8b33-adf2cacf259e",
+      "effect_time": 198,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "bcbd5fea-9b76-4d51-a356-a9d6fd94c336",
+      "type_id": "a5885446-5baf-4026-8dde-b741c9536fa7",
+      "effect_time": 198,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "observed_damage": []
+    },
+    {
+      "id": "daf42e2e-b0d9-4da4-9936-5c7e45d860f6",
+      "type_id": "ae1ab799-d419-454b-b527-13d05cb6c649",
+      "effect_time": 210,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "fdb08fb7-7afc-4ac8-93df-70fc02a6a8ea",
+      "type_id": "3f5e2069-1194-4a24-86bf-b5fdefc704c8",
+      "effect_time": 222,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "7991b2e8-11c8-4057-9049-b7e8352c2bd3",
+      "type_id": "411cab6c-cb48-43c1-ab02-f7acdd795d3f",
+      "effect_time": 232,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "1b93f13e-175c-4aac-b735-fe0d344c1745",
+      "type_id": "f17e3a65-746e-4dc9-a712-9ad119c58873",
+      "effect_time": 244,
+      "target_slot_ids": [
+        "9b54ef70-5d00-443d-845a-ed9e4d827dd4"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "647d5919-4f16-4a08-b833-ede5aa4a3998",
+      "type_id": "2f7be45b-a878-4b18-9dae-973655c5c2fb",
+      "effect_time": 252,
+      "target_slot_ids": [
+        "a12e2568-e9da-4882-a1fd-370756195dc5"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "d801d2b1-da84-4ab7-87a6-0e1ef48e4d15",
+      "type_id": "c399e200-9c69-4461-b7cf-0e822cdf3541",
+      "effect_time": 260,
+      "target_slot_ids": [
+        "eed9cf4a-fa4d-458c-97cb-7b310f09b178"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "9b7b7048-d1d3-4959-b1c1-cfa6ba1d0799",
+      "type_id": "20d5dd41-e7f5-402d-adbf-b8fb7869f631",
+      "effect_time": 270,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "0ef9388b-a671-4290-b2fa-1f59d68cdff7",
+      "type_id": "6e98a45a-05ed-41c4-ae8c-f8154ded4783",
+      "effect_time": 280,
+      "target_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "a5db8775-5a8e-4e2e-a067-a399fa8da231",
+      "type_id": "5898a125-1d4d-4b90-aaa8-46815efe0baf",
+      "effect_time": 292,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "59da544b-f87e-4ab0-a34f-ddbdc005c092",
+      "type_id": "5d1e677a-ab5a-499c-ab2c-62a5dd3a64af",
+      "effect_time": 305,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "1acc4001-deae-4273-a36d-1a928cf3b8c6",
+      "type_id": "774534bb-7f62-4441-a08d-4e743126a640",
+      "effect_time": 318,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "0403cdb3-96e0-441c-9eac-9ed2b4fbed07",
+      "type_id": "6e7c07e7-9255-46c8-8190-30e89d6667e9",
+      "effect_time": 330,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "fbaec20d-d981-49f4-acdf-5cb934bbd57a",
+      "type_id": "a5885446-5baf-4026-8dde-b741c9536fa7",
+      "effect_time": 340,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "3db52176-05d0-4f34-ab0a-5aed52339689",
+      "type_id": "411cab6c-cb48-43c1-ab02-f7acdd795d3f",
+      "effect_time": 350,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "ae7a40d0-fb96-4b1f-b9fd-d35ebd0144b0",
+      "type_id": "774534bb-7f62-4441-a08d-4e743126a640",
+      "effect_time": 355,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "df8608e1-204a-43f9-b276-2e67677e50d1",
+      "type_id": "fcd9b9a7-1a08-4c22-8b33-adf2cacf259e",
+      "effect_time": 100,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "2793fbbf-8f62-4093-84a9-a437120dc4c6",
+      "type_id": "6e98a45a-05ed-41c4-ae8c-f8154ded4783",
+      "effect_time": 205,
+      "target_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "147a0005-ff6a-4eba-8dc8-92055c86db56",
+      "type_id": "f17e3a65-746e-4dc9-a712-9ad119c58873",
+      "effect_time": 300,
+      "target_slot_ids": [
+        "b1f13cd4-2c22-4766-9176-ea2b32365829"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "e642552d-86fc-467d-b000-4df6f610811e",
+      "type_id": "2f7be45b-a878-4b18-9dae-973655c5c2fb",
+      "effect_time": 338,
+      "target_slot_ids": [
+        "2daee2b3-4b74-4e74-b5f0-4ebf630d2f1c"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    }
+  ],
+  "mitigation_instances": [
+    {
+      "id": "c5fb7073-c498-4e50-9cd7-0d52badb4fb7",
+      "type_id": "pld.reprisal",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": -5,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "8f811475-f6be-4062-a1fa-525b276a373b",
+      "type_id": "pld.rampart",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 20,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "a3b18382-d21d-4772-9dee-85ed48294009",
+      "type_id": "pld.guardian",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 45,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "b5ec70f7-e934-4ca3-b783-440142dc8df3",
+      "type_id": "pld.holy_sheltron",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 46,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "5dd2f1d6-63d1-4eba-96d5-ed7ffaafabef",
+      "type_id": "pld.intervention",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 50,
+      "target_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "coverage_overrides": []
+    },
+    {
+      "id": "9ed575b0-7991-4b94-9a7a-297f98b6ba53",
+      "type_id": "pld.divine_veil",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 60,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "78ccbfd4-1f98-4df9-8687-3cf529a94ef5",
+      "type_id": "pld.reprisal",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 75,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "82bc40a8-fcbb-4b27-ab17-423986caa759",
+      "type_id": "pld.passage_of_arms",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 100,
+      "target_slot_ids": [],
+      "coverage_overrides": [],
+      "held_duration_seconds": 12
+    },
+    {
+      "id": "092c6008-b541-4ee9-8e5a-b9bebfbe2ac7",
+      "type_id": "pld.rampart",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 125,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "e44d2dd6-3665-455b-9278-d4e45546226a",
+      "type_id": "pld.intervention",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 150,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "5fc91bba-37b5-4ea6-a10a-9486812b1c14",
+      "type_id": "pld.guardian",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 170,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "f1b5d29a-b040-45c2-80c1-d860c64d86a1",
+      "type_id": "pld.reprisal",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 200,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "74f23824-8bd6-4d9f-8355-4e9a0802eca2",
+      "type_id": "war.rampart",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 25,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "5b27adb6-1c44-4101-9346-99eb58aa302f",
+      "type_id": "war.bloodwhetting",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 47,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "74a295f9-7790-4a4b-9d36-7018ffb94794",
+      "type_id": "war.shake_it_off",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 62,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "6151dd31-a29c-4ff8-a3b7-031ff8c6b4e1",
+      "type_id": "war.nascent_flash",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 75,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "coverage_overrides": []
+    },
+    {
+      "id": "5c7432bc-f029-4ed6-bd80-6573844bb8dd",
+      "type_id": "war.reprisal",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 120,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "c408a616-63d1-41dc-975f-65c93821b2f8",
+      "type_id": "war.rampart",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 135,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "3cd07a60-a2f0-46e9-b1bf-f1c020fcce28",
+      "type_id": "war.thrill_of_battle",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 140,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "e186e6e4-83ef-493b-ae17-45e05d6df282",
+      "type_id": "war.damnation",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 190,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "47feccfb-58bc-47f1-b9a0-6528f0495411",
+      "type_id": "whm.divine_benison",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 30,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": []
+    },
+    {
+      "id": "201c9619-bb8a-4f62-9a88-46c2f3b355ba",
+      "type_id": "whm.divine_benison",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 40,
+      "target_slot_ids": [],
+      "charge_row": 1,
+      "coverage_overrides": []
+    },
+    {
+      "id": "b9213976-24af-47c3-aa60-f7cd849e13cd",
+      "type_id": "whm.temperance",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 44,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "eb9f0e98-c9d1-4118-8ad6-4e665b878a20",
+      "type_id": "whm.divine_caress",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 46,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": [],
+      "parent_instance_id": "b9213976-24af-47c3-aa60-f7cd849e13cd"
+    },
+    {
+      "id": "f23f38cb-53a0-4512-9011-08256ddc598a",
+      "type_id": "whm.aquaveil",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 100,
+      "target_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "coverage_overrides": []
+    },
+    {
+      "id": "00727f29-72da-4184-8d2b-17230eb58757",
+      "type_id": "whm.divine_benison",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 110,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": []
+    },
+    {
+      "id": "b13d22e0-f8dd-41bb-90a9-a8e12987245d",
+      "type_id": "whm.plenary_indulgence",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 150,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "a348716a-762b-4960-a3f3-b930448356fc",
+      "type_id": "whm.aquaveil",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 170,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "ebc3c62f-00ef-415e-9325-c0e383b3bcc1",
+      "type_id": "sch.sacred_soil",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": -8,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "2e69e0ee-1829-4489-b761-e661285970c2",
+      "type_id": "sch.sacred_soil",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 60,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "cef47f05-b842-4fd6-9c47-22e49b6e6b7f",
+      "type_id": "sch.protraction",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 70,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "coverage_overrides": []
+    },
+    {
+      "id": "2a54b7a3-64dc-4930-a259-35a5f385fc8f",
+      "type_id": "sch.fey_illumination",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 98,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "477f32fe-d49d-4c5e-a44c-5fda94f02eca",
+      "type_id": "sch.summon_seraph",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 120,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "12c88c0c-0ca4-4582-b421-047393ae2f85",
+      "type_id": "sch.consolation",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 122,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": [],
+      "parent_instance_id": "477f32fe-d49d-4c5e-a44c-5fda94f02eca"
+    },
+    {
+      "id": "aeca1321-4b74-43b0-bbc6-963e27a881a4",
+      "type_id": "sch.consolation",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 124,
+      "target_slot_ids": [],
+      "charge_row": 1,
+      "coverage_overrides": [],
+      "parent_instance_id": "477f32fe-d49d-4c5e-a44c-5fda94f02eca"
+    },
+    {
+      "id": "8c556b1b-c5b2-410e-b20c-68aaca9e8b81",
+      "type_id": "sch.expedient",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 190,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "193a7880-c030-4621-86e0-92108cdf2a59",
+      "type_id": "ast.collective_unconscious",
+      "player_slot_id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "effect_time": 10,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "dd4f0518-297f-49b3-ab1b-57c4f6f3e666",
+      "type_id": "ast.neutral_sect",
+      "player_slot_id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "effect_time": 52,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "99bdc4d4-b8c7-4278-a43e-d5cc7548989b",
+      "type_id": "ast.sun_sign",
+      "player_slot_id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "effect_time": 54,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": [],
+      "parent_instance_id": "dd4f0518-297f-49b3-ab1b-57c4f6f3e666"
+    },
+    {
+      "id": "a2b68986-3403-44fe-94b1-cd23f96521de",
+      "type_id": "ast.exaltation",
+      "player_slot_id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "effect_time": 90,
+      "target_slot_ids": [
+        "19a43fcc-0542-4fe9-975f-286c4f094bd9"
+      ],
+      "coverage_overrides": []
+    },
+    {
+      "id": "f63cfdf3-1a2b-49fa-accf-33645595c9c0",
+      "type_id": "ast.collective_unconscious",
+      "player_slot_id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "effect_time": 130,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "456c9b39-54b1-438b-af0e-dccd63850c00",
+      "type_id": "ast.macrocosmos",
+      "player_slot_id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "effect_time": 175,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "59a14037-8d58-41c3-9b82-465e943a2740",
+      "type_id": "mnk.feint",
+      "player_slot_id": "1f44e24b-2678-465c-8c59-b4607b5a84ce",
+      "effect_time": 18,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "76acf775-6c6e-4eb9-ab6f-0c2591bf5a39",
+      "type_id": "mnk.riddle_of_earth",
+      "player_slot_id": "1f44e24b-2678-465c-8c59-b4607b5a84ce",
+      "effect_time": 100,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "ca215aee-8e99-4541-95f1-f5e661ef1a69",
+      "type_id": "mnk.feint",
+      "player_slot_id": "1f44e24b-2678-465c-8c59-b4607b5a84ce",
+      "effect_time": 160,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "a5129de8-7215-416f-8464-b93a253ffe04",
+      "type_id": "brd.troubadour",
+      "player_slot_id": "2daee2b3-4b74-4e74-b5f0-4ebf630d2f1c",
+      "effect_time": 58,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "dc179b3f-eb4a-403c-a9d2-e27de9c9ccbc",
+      "type_id": "pct.addle",
+      "player_slot_id": "a12e2568-e9da-4882-a1fd-370756195dc5",
+      "effect_time": 22,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "9167f798-120f-4665-9921-f66993226c48",
+      "type_id": "pct.tempera_coat",
+      "player_slot_id": "a12e2568-e9da-4882-a1fd-370756195dc5",
+      "effect_time": 170,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "ddd6924c-1aff-463f-9707-1e4c90d729dd",
+      "type_id": "pct.tempera_grassa",
+      "player_slot_id": "a12e2568-e9da-4882-a1fd-370756195dc5",
+      "effect_time": 172,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": [],
+      "parent_instance_id": "9167f798-120f-4665-9921-f66993226c48"
+    }
+  ],
+  "phases": [
+    {
+      "id": "b3f3e1a8-ac8c-44f4-b1fb-91fc3f020c2d",
+      "start_time": 0,
+      "name": "Adds"
+    },
+    {
+      "id": "ca64f5e2-0ff3-4e57-9443-42de5a5e1ff4",
+      "start_time": 120,
+      "name": "Mid-fight"
+    },
+    {
+      "id": "b0010842-e9e6-45f3-bb89-505bce1655fc",
+      "start_time": 240,
+      "name": "Enrage"
+    }
+  ],
+  "freeform_notes": []
+}

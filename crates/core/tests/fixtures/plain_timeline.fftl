@@ -1,0 +1,233 @@
+{
+  "schema_version": 3,
+  "kind": "timeline",
+  "metadata": {
+    "name": "Plain Timeline",
+    "boss_name": "Test Dummy Prime",
+    "fight_duration_sec": 360,
+    "pre_pull_duration_sec": 10,
+    "created_at": "2026-12-04T01:29:22.168Z",
+    "updated_at": "2026-12-04T01:29:22.175Z"
+  },
+  "roster": [
+    {
+      "id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "job": "PLD",
+      "name_label": "MT",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "job": "WAR",
+      "name_label": "OT",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "job": "WHM",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "job": "SCH",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "job": "AST",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "1f44e24b-2678-465c-8c59-b4607b5a84ce",
+      "job": "MNK",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "2daee2b3-4b74-4e74-b5f0-4ebf630d2f1c",
+      "job": "BRD",
+      "hp": 100000,
+      "hp_manual": false
+    },
+    {
+      "id": "a12e2568-e9da-4882-a1fd-370756195dc5",
+      "job": "PCT",
+      "hp": 100000,
+      "hp_manual": false
+    }
+  ],
+  "boss_ability_types": [
+    {
+      "id": "6e7c07e7-9255-46c8-8190-30e89d6667e9",
+      "name": "Void Cleave",
+      "base_damage": 120000,
+      "damage_type": "physical",
+      "target_pattern": "targeted",
+      "boss_targetable": true,
+      "description": "Tank buster."
+    },
+    {
+      "id": "5898a125-1d4d-4b90-aaa8-46815efe0baf",
+      "name": "Cataclysm",
+      "base_damage": 140000,
+      "damage_type": "magical",
+      "target_pattern": "raidwide",
+      "boss_targetable": true,
+      "description": "Big raidwide."
+    },
+    {
+      "id": "774534bb-7f62-4441-a08d-4e743126a640",
+      "name": "Aether Pulse",
+      "base_damage": 80000,
+      "damage_type": "magical",
+      "target_pattern": "raidwide",
+      "boss_targetable": true
+    }
+  ],
+  "boss_ability_instances": [
+    {
+      "id": "b898d690-6a33-4651-8e13-a5fdbe2e2281",
+      "type_id": "6e7c07e7-9255-46c8-8190-30e89d6667e9",
+      "effect_time": 15,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "70aac204-c5ab-4cad-9cdd-231bd3944eea",
+      "type_id": "5898a125-1d4d-4b90-aaa8-46815efe0baf",
+      "effect_time": 30,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [
+        "b1f13cd4-2c22-4766-9176-ea2b32365829"
+      ],
+      "observed_damage": []
+    },
+    {
+      "id": "0903f02b-c357-4fb3-9468-4931f0314c2d",
+      "type_id": "774534bb-7f62-4441-a08d-4e743126a640",
+      "effect_time": 44,
+      "target_slot_ids": [],
+      "no_full_heal_slot_ids": [],
+      "observed_damage": []
+    },
+    {
+      "id": "d8054d75-065a-4d3c-be67-fa2e9d7398ff",
+      "type_id": "6e7c07e7-9255-46c8-8190-30e89d6667e9",
+      "effect_time": 47,
+      "target_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "no_full_heal_slot_ids": [
+        "e4aaef6e-c878-40d0-b73e-51c5d5ba9601"
+      ],
+      "observed_damage": []
+    }
+  ],
+  "mitigation_instances": [
+    {
+      "id": "c5fb7073-c498-4e50-9cd7-0d52badb4fb7",
+      "type_id": "pld.reprisal",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": -5,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "82bc40a8-fcbb-4b27-ab17-423986caa759",
+      "type_id": "pld.passage_of_arms",
+      "player_slot_id": "e4aaef6e-c878-40d0-b73e-51c5d5ba9601",
+      "effect_time": 100,
+      "target_slot_ids": [],
+      "coverage_overrides": [],
+      "held_duration_seconds": 12
+    },
+    {
+      "id": "74a295f9-7790-4a4b-9d36-7018ffb94794",
+      "type_id": "war.shake_it_off",
+      "player_slot_id": "19a43fcc-0542-4fe9-975f-286c4f094bd9",
+      "effect_time": 62,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "b9213976-24af-47c3-aa60-f7cd849e13cd",
+      "type_id": "whm.temperance",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 44,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "eb9f0e98-c9d1-4118-8ad6-4e665b878a20",
+      "type_id": "whm.divine_caress",
+      "player_slot_id": "b1f13cd4-2c22-4766-9176-ea2b32365829",
+      "effect_time": 46,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": [],
+      "parent_instance_id": "b9213976-24af-47c3-aa60-f7cd849e13cd"
+    },
+    {
+      "id": "477f32fe-d49d-4c5e-a44c-5fda94f02eca",
+      "type_id": "sch.summon_seraph",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 120,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "12c88c0c-0ca4-4582-b421-047393ae2f85",
+      "type_id": "sch.consolation",
+      "player_slot_id": "eed9cf4a-fa4d-458c-97cb-7b310f09b178",
+      "effect_time": 122,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": [],
+      "parent_instance_id": "477f32fe-d49d-4c5e-a44c-5fda94f02eca"
+    },
+    {
+      "id": "dd4f0518-297f-49b3-ab1b-57c4f6f3e666",
+      "type_id": "ast.neutral_sect",
+      "player_slot_id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "effect_time": 52,
+      "target_slot_ids": [],
+      "coverage_overrides": []
+    },
+    {
+      "id": "99bdc4d4-b8c7-4278-a43e-d5cc7548989b",
+      "type_id": "ast.sun_sign",
+      "player_slot_id": "9b54ef70-5d00-443d-845a-ed9e4d827dd4",
+      "effect_time": 54,
+      "target_slot_ids": [],
+      "charge_row": 0,
+      "coverage_overrides": [],
+      "parent_instance_id": "dd4f0518-297f-49b3-ab1b-57c4f6f3e666"
+    }
+  ],
+  "phases": [
+    {
+      "id": "b3f3e1a8-ac8c-44f4-b1fb-91fc3f020c2d",
+      "start_time": 0,
+      "name": "Adds"
+    },
+    {
+      "id": "ca64f5e2-0ff3-4e57-9443-42de5a5e1ff4",
+      "start_time": 120,
+      "name": "Mid-fight"
+    },
+    {
+      "id": "b0010842-e9e6-45f3-bb89-505bce1655fc",
+      "start_time": 240,
+      "name": "Enrage"
+    }
+  ],
+  "freeform_notes": []
+}

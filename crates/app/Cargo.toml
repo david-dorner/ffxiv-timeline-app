@@ -1,0 +1,30 @@
+[package]
+name = "ffxiv-timeline"
+description = "FFXIV Raid Timeline planner"
+version.workspace = true
+build = "build.rs"
+license.workspace = true
+edition.workspace = true
+
+[dependencies]
+ffxiv-timeline-core = { path = "../core" }
+gpui = { package = "gpui-pre", version = "=0.3.15" }
+gpui-component = "0.12"
+gpui-base = "0.12"
+rust-embed = { version = "8", features = ["debug-embed"] }
+gpui-platform = { package = "gpui-pre-platform", version = "0.3.15" }
+gpui-kit-assets = "0.12"
+rfd = { version = "0.16", default-features = false, features = ["common-controls-v6"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+
+# `Window::render_to_image` (Image Share capture) is gated behind gpui's `test-support`.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_Globalization", "Win32_System_Registry"] }
+gpui-windows = { package = "gpui-pre-windows", version = "=0.3.15", features = ["test-support"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
