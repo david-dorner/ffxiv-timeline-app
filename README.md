@@ -1,26 +1,38 @@
 <p align="center">
-  <img src="docs/FFXIVTimelineIcon.png" alt="Screenshot of FFXIV-Timeline logo">
+  <img src="docs/FFXIVTimelineIcon.png" alt="FFXIV Timeline Reborn logo">
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/-Rust-CE422B?style=for-the-badge&logo=rust&logoColor=white&labelColor=555555" height="32"> <img src="https://img.shields.io/badge/-GPUI-000000?style=for-the-badge&labelColor=555555" height="32"> <img src="https://img.shields.io/badge/-gpui--component-4A4A4A?style=for-the-badge&labelColor=555555" height="32">
 </p>
 
-# FFXIV Raid Timeline and Mitigation Planner
-#### **NOTE:** This is a fork of [rmoskwa/ffxiv-timeline-app](https://github.com/rmoskwa/ffxiv-timeline-app), ported from the React/Tauri web app to the [GPUI](https://www.gpui.rs) framework in Rust. Planned updates are tracked on the [Issues page](https://github.com/david-dorner/ffxiv-timeline-app/issues). Please feel free to offer suggestions (and complain about bugs!)
+# FFXIV Timeline Reborn
 
+**FFXIV Raid Timeline and Mitigation Planner**
 
 Local desktop app for building and planning FFXIV raid timelines with drag-and-drop mitigation and boss ability placement. Import timelines to plan a mit sheet for your static, or create your own and share.
 
-## Real-time visual mitigation feedback in the Canvas view
+![The Canvas view of FFXIV Timeline Reborn showing a timeline with boss abilities and mitigation lanes](docs/screenshot-canvas.png)
+
+*The Canvas view: boss abilities across the top, one lane per mitigation for each job in the roster.*
+
+> **NOTE:** FFXIV Timeline Reborn is a fork of [rmoskwa/ffxiv-timeline-app](https://github.com/rmoskwa/ffxiv-timeline-app) (FFXIV Timeline), ported from the React/Tauri web app to the [GPUI](https://www.gpui.rs) framework in Rust. Planned updates are tracked on the [Issues page](https://github.com/david-dorner/ffxiv-timeline-app/issues). Please feel free to offer suggestions (and complain about bugs!)
+
+## Features
+
+### Real-time visual mitigation feedback in the Canvas view
+
 The Canvas view shows mitigation coverage on the timeline as you place it.
 
-## Mitigation planning at-a-glance in the Simple view
-The Simple view gives a compact overview of the mitigation plan.
+### Mitigation planning at-a-glance in the Simple view
 
-## Get as detailed as you want!
-![Screenshot of the FFXIV Raid Timeline app](docs/timeline-screenshot.png)
+The Simple view gives a compact overview of the mitigation plan, and can be exported as an image, optionally limited to a single phase.
 
-## Curious what mitigations are available in FFXIV-Timeline?
+![A PNG export of the first phase of a timeline, one row per boss ability and one column per job](docs/screenshot-export.png)
+
+*An image export restricted to a single phase.*
+
+### Available mitigations
+
 See the mitigation documentation [here.](docs/mitigation-data.md)
 
 ## Quickstart
@@ -84,7 +96,8 @@ docs/               Logo, screenshot and mitigation data
 CONTEXT.md          Project glossary — canonical vocabulary
 ```
 
-## FFXIV-Timeline Logo
+## Logo
+
 Graphics by `Araiyme`
 
 ## Licence

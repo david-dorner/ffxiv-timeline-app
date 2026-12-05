@@ -37,20 +37,20 @@ Function PageReinstall
   ${EndIf}
 
   ${If} $VersionCompareResult = 0
-    StrCpy $ReinstallMessage "${PRODUCTNAME} ${VERSION} is already installed. Select the operation you want to perform and click Next to continue."
+    StrCpy $ReinstallMessage "${DISPLAYNAME} ${VERSION} is already installed. Select the operation you want to perform and click Next to continue."
     StrCpy $ReinstallFirstOptionText "Add/Reinstall components"
-    StrCpy $ReinstallSecondOptionText "Uninstall ${PRODUCTNAME}"
+    StrCpy $ReinstallSecondOptionText "Uninstall ${DISPLAYNAME}"
     !insertmacro MUI_HEADER_TEXT "Already Installed" "Choose the maintenance option to perform."
   ${ElseIf} $VersionCompareResult = 1
-    StrCpy $ReinstallMessage "An $ExistingVersionKind version of ${PRODUCTNAME} is installed on your system. It's recommended that you uninstall the current version before installing. Select the operation you want to perform and click Next to continue."
+    StrCpy $ReinstallMessage "An $ExistingVersionKind version of ${DISPLAYNAME} is installed on your system. It's recommended that you uninstall the current version before installing. Select the operation you want to perform and click Next to continue."
     StrCpy $ReinstallFirstOptionText "Uninstall before installing"
     StrCpy $ReinstallSecondOptionText "Do not uninstall"
-    !insertmacro MUI_HEADER_TEXT "Already Installed" "Choose how you want to install ${PRODUCTNAME}."
+    !insertmacro MUI_HEADER_TEXT "Already Installed" "Choose how you want to install ${DISPLAYNAME}."
   ${Else}
-    StrCpy $ReinstallMessage "A newer version of ${PRODUCTNAME} is already installed! It is not recommended that you install an older version. If you really want to install this older version, it's better to uninstall the current version first. Select the operation you want to perform and click Next to continue."
+    StrCpy $ReinstallMessage "A newer version of ${DISPLAYNAME} is already installed! It is not recommended that you install an older version. If you really want to install this older version, it's better to uninstall the current version first. Select the operation you want to perform and click Next to continue."
     StrCpy $ReinstallFirstOptionText "Uninstall before installing"
     StrCpy $ReinstallSecondOptionText "Do not uninstall"
-    !insertmacro MUI_HEADER_TEXT "Already Installed" "Choose how you want to install ${PRODUCTNAME}."
+    !insertmacro MUI_HEADER_TEXT "Already Installed" "Choose how you want to install ${DISPLAYNAME}."
   ${EndIf}
 
   nsDialogs::Create 1018
@@ -133,7 +133,7 @@ Function RunUninstallCommand
     ${If} $UninstallExitCode = 1
       Abort
     ${EndIf}
-    MessageBox MB_ICONEXCLAMATION "Unable to uninstall the previous version. Close ${PRODUCTNAME} and try again."
+    MessageBox MB_ICONEXCLAMATION "Unable to uninstall the previous version. Close ${DISPLAYNAME} and try again."
     Abort
   ${EndIf}
 

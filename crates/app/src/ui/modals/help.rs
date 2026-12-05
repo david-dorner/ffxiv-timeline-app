@@ -104,7 +104,7 @@ impl Render for HelpModal {
                 )
                 .into_any_element(),
             ),
-            HelpPage::About => ("FFXIV Timeline", about_body().into_any_element()),
+            HelpPage::About => ("FFXIV Timeline Reborn", about_body().into_any_element()),
         };
         Modal::new("help", 520.0)
             .title_plain(title, 1.1)

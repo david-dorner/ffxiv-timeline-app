@@ -49,7 +49,7 @@ pub fn offscreen() -> bool {
 pub fn window_options(cx: &App, width: f32, height: f32, min: Size<gpui::Pixels>) -> WindowOptions {
     let window_size = size(px(width), px(height));
     let titlebar = Some(TitlebarOptions {
-        title: Some("FFXIV Timeline".into()),
+        title: Some("FFXIV Timeline Reborn".into()),
         ..Default::default()
     });
     if offscreen() {

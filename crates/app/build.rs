@@ -11,8 +11,8 @@ fn main() {
     {
         let mut res = winresource::WindowsResource::new();
         res.set_icon("assets/icon.ico");
-        res.set("ProductName", "FFXIV Timeline");
-        res.set("FileDescription", "FFXIV Timeline");
+        res.set("ProductName", "FFXIV Timeline Reborn");
+        res.set("FileDescription", "FFXIV Timeline Reborn");
         res.set("LegalCopyright", "\u{a9} 2026 rmoskwa, David Dorner");
         if let Err(err) = res.compile() {
             println!("cargo:warning=could not embed the Windows resources: {err}");
