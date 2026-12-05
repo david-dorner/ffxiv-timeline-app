@@ -172,9 +172,10 @@ fn a_file_without_mind_round_trips_byte_for_byte() {
 /// for byte.
 #[test]
 fn a_saved_timeline_from_before_mind_reserializes_byte_for_byte() {
-    let text = include_str!("fixtures/plain_timeline.fftl");
+    // Windows checkouts may store the fixture with CRLF line endings.
+    let text = include_str!("fixtures/plain_timeline.fftl").replace("\r\n", "\n");
     assert!(!text.contains("\"mind\""));
-    let loaded = deserialize(text, &JobHpDefaults::new()).expect("loads");
+    let loaded = deserialize(&text, &JobHpDefaults::new()).expect("loads");
     assert!(loaded.roster.iter().any(|s| s.job == Job::WHM.into()));
     assert!(loaded.roster.iter().all(|s| s.mind.is_none()));
     assert_eq!(serialize(&loaded), text);
