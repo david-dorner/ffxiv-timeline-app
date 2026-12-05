@@ -4,7 +4,7 @@
 docs/*
 !.gitkeep
 !screenshot-canvas.png
-!screenshot-export.png
+!screenshot-simple.png
 !FFXIVTimelinelogo.png
 !FFXIVTimelineIcon.png
 !mitigation-data.md
