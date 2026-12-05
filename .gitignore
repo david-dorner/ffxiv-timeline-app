@@ -3,7 +3,8 @@
 ### Local examples
 docs/*
 !.gitkeep
-!timeline-screenshot.png
+!screenshot-canvas.png
+!screenshot-export.png
 !FFXIVTimelinelogo.png
 !FFXIVTimelineIcon.png
 !mitigation-data.md

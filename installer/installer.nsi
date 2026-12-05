@@ -55,6 +55,9 @@ RequestExecutionLevel user
 ; installation of it is upgraded in place: same folder, same uninstall entry.
 !define MANUFACTURER "FFXIV Timeline"
 !define PRODUCTNAME "FFXIV Timeline"
+; The name users see (installer, messages, shortcuts, Apps & features). PRODUCTNAME
+; stays the folder and registry key name so existing installations upgrade in place.
+!define DISPLAYNAME "FFXIV Timeline Reborn"
 !define BUNDLEID "app.ffxivtimeline"
 !define MAINBINARYNAME "ffxiv-timeline"
 !define HOMEPAGE "https://github.com/david-dorner/ffxiv-timeline-app"
@@ -68,14 +71,14 @@ RequestExecutionLevel user
 ; .onInit picks the real default.
 !define PLACEHOLDER_INSTALL_DIR "placeholder\${PRODUCTNAME}"
 
-Name "${PRODUCTNAME}"
+Name "${DISPLAYNAME}"
 BrandingText "${COPYRIGHT}"
 OutFile "${OUTFILE}"
 InstallDir "${PLACEHOLDER_INSTALL_DIR}"
 
 VIProductVersion "${VERSIONWITHBUILD}"
-VIAddVersionKey "ProductName" "${PRODUCTNAME}"
-VIAddVersionKey "FileDescription" "${PRODUCTNAME} installer"
+VIAddVersionKey "ProductName" "${DISPLAYNAME}"
+VIAddVersionKey "FileDescription" "${DISPLAYNAME} installer"
 VIAddVersionKey "LegalCopyright" "${COPYRIGHT}"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
@@ -192,7 +195,7 @@ LangString deleteAppData ${LANG_ENGLISH} "Delete the application data"
           Goto kill_failed_${UniqueID}
         ${EndIf}
         IfSilent kill_${UniqueID} 0
-        ${IfThen} $PassiveMode != 1 ${|} MessageBox MB_OKCANCEL "${PRODUCTNAME} is running. Click OK to close it, or Cancel to stop." IDOK kill_${UniqueID} IDCANCEL cancel_${UniqueID} ${|}
+        ${IfThen} $PassiveMode != 1 ${|} MessageBox MB_OKCANCEL "${DISPLAYNAME} is running. Click OK to close it, or Cancel to stop." IDOK kill_${UniqueID} IDCANCEL cancel_${UniqueID} ${|}
         kill_${UniqueID}:
           System::Call 'RSTRTMGR::RmShutdown(p $RestartManagerSession, i ${RmForceShutdown}, p 0) i .r0'
           ${If} $0 = 0
@@ -201,11 +204,11 @@ LangString deleteAppData ${LANG_ENGLISH} "Delete the application data"
         kill_failed_${UniqueID}:
           !insertmacro RestartManager_EndSession $RestartManagerSession
           IfSilent +2 0
-          Abort "${PRODUCTNAME} could not be closed. Close it and run the installer again."
+          Abort "${DISPLAYNAME} could not be closed. Close it and run the installer again."
           Abort
         cancel_${UniqueID}:
           !insertmacro RestartManager_EndSession $RestartManagerSession
-          Abort "${PRODUCTNAME} is running. Close it and run the installer again."
+          Abort "${DISPLAYNAME} is running. Close it and run the installer again."
         app_check_done_${UniqueID}:
       ${EndIf}
     ${EndIf}
@@ -220,7 +223,7 @@ LangString deleteAppData ${LANG_ENGLISH} "Delete the application data"
 
 Function .onInit
   ${IfNot} ${RunningX64}
-    MessageBox MB_ICONSTOP "${PRODUCTNAME} needs a 64-bit version of Windows."
+    MessageBox MB_ICONSTOP "${DISPLAYNAME} needs a 64-bit version of Windows."
     Abort
   ${EndIf}
 
@@ -274,7 +277,7 @@ Section Install
   WriteRegStr HKCU "${UNINSTKEY}" "MainBinaryName" "${MAINBINARYNAME}.exe"
 
   ; Entry in "Apps & features"
-  WriteRegStr HKCU "${UNINSTKEY}" "DisplayName" "${PRODUCTNAME}"
+  WriteRegStr HKCU "${UNINSTKEY}" "DisplayName" "${DISPLAYNAME}"
   WriteRegStr HKCU "${UNINSTKEY}" "DisplayIcon" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\""
   WriteRegStr HKCU "${UNINSTKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UNINSTKEY}" "Publisher" "${MANUFACTURER}"
@@ -335,7 +338,7 @@ Function CreateOrUpdateStartMenuShortcut
   ${OrIf} $NoShortcutMode = 1
     Return
   ${EndIf}
-  CreateShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+  CreateShortcut "$SMPROGRAMS\${DISPLAYNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
 FunctionEnd
 
 Function CreateOrUpdateDesktopShortcut
@@ -349,7 +352,7 @@ Function CreateOrUpdateDesktopShortcut
   ${OrIf} $NoShortcutMode = 1
     Return
   ${EndIf}
-  CreateShortcut "$DESKTOP\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+  CreateShortcut "$DESKTOP\${DISPLAYNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
 FunctionEnd
 
 Function RestorePreviousInstallLocation
@@ -406,6 +409,8 @@ Section Uninstall
   ${If} $UpdateMode <> 1
     Delete "$SMPROGRAMS\${PRODUCTNAME}.lnk"
     Delete "$DESKTOP\${PRODUCTNAME}.lnk"
+    Delete "$SMPROGRAMS\${DISPLAYNAME}.lnk"
+    Delete "$DESKTOP\${DISPLAYNAME}.lnk"
   ${EndIf}
 
   DeleteRegKey HKCU "${UNINSTKEY}"

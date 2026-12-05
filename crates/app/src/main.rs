@@ -18,7 +18,7 @@ fn report_startup_failure(message: &str) {
     eprintln!("{message}");
     rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Error)
-        .set_title("FFXIV Timeline")
+        .set_title("FFXIV Timeline Reborn")
         .set_description(message)
         .show();
 }
