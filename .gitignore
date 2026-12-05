@@ -43,3 +43,7 @@ Thumbs.db
 /vite.config.ts
 /biome.json
 /.husky/
+
+### Rust build output
+/target/
+/gpui-app/

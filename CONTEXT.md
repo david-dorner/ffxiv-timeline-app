@@ -92,6 +92,10 @@ Edge cases:
 Finer-grained patterns such as `spread` are not currently in the enum — they collapse cleanly into `targeted`.
 _Avoid_: attack type, distribution, spread pattern
 
+**Tank buster**:
+A **boss ability** type marked as aimed at the tanks (optional `tank_buster` field: `all_tanks`, `hits`, `hit_spacing_sec`), created with the "New Tank Buster" button. Its **target pattern** is `targeted` or `stack`, never `raidwide`. With `all_tanks` it hits every tank **player slot** of the **roster** at evaluation time (each tank separately when `targeted`, split between them when `stack`), so no **Targeting** is picked; without it each instance picks tank slots only. `hits` > 1 repeats the hit `hit_spacing_sec` apart within one instance — the exception to "one instance per hit" above. Shown distinctly on the canvas, Simple view and image export.
+_Avoid_: TB, buster (alone), tankbuster mechanic
+
 **Boss targetable**:
 A type-level boolean on a boss ability. `true` (the default) means the boss can be hit by player actions during this ability; `false` means the boss is out of reach but still capable of outputting damage (a long cast from off-arena, an untargetable add phase, etc.). When `false`, every mitigation with `affects: boss_debuff` (Reprisal, Addle, Feint, …) is excluded from this hit's % mit walk — the debuff can't land on something you can't target. Per-type, not per-instance: if the same ability fires in both states (e.g. targetable in one phase, untargetable in another), the user authors a second `BossAbilityType` rather than overriding per-instance.
 _Avoid_: targetable boss, debuff applies
@@ -209,7 +213,7 @@ A maximal contiguous sequence of one player's **damage chip**s all marked no-**F
 _Avoid_: chain, no-heal window, damage sequence, carry chain
 
 **Numeric input convention**:
-Every user-typed number field (HP, boss base damage, future damage fields) routes its raw string through `parseNumericInput` (`src/ui/parse-number.ts`). The parser accepts plain integers, comma thousands-separators, and a `k` suffix that multiplies by 1000 (`"300k"` → 300000, `"1.5k"` → 1500). New numeric inputs MUST use this parser — `<input type="number">` blocks commas and the `k` suffix and is therefore disallowed for user-facing numeric fields.
+Every user-typed number field (HP, boss base damage, future damage fields) routes its raw string through `parse_numeric_input` (`crates/core/src/logic/parse_number.rs`). The parser accepts plain integers, comma thousands-separators, and a `k` suffix that multiplies by 1000 (`"300k"` → 300000, `"1.5k"` → 1500). New numeric inputs MUST use this parser — a plain numeric-only input would block commas and the `k` suffix and is therefore disallowed for user-facing numeric fields.
 _Avoid_: number-input, numeric-input (as a component name — there is no shared component, only a shared parser)
 
 ### State & validation
@@ -222,7 +226,7 @@ Cooldown overlap is *not* a conflict kind: two Bars on the same sub-lane (same s
 _Avoid_: error, warning, problem
 
 **Survival evaluation**:
-The pure, ordered computation that derives everything the **canvas** needs to answer "will the party survive?" — the per-time **damage chip** data (and the **Lethal** flags read off it) together with the active **Conflict** set. Owned by one domain module (`evaluateTimeline`, `src/domain/evaluate-timeline.ts`); the React layer only caches its result per Timeline reference (`use-derived.ts`). The steps run in order — **gating pass** → **Conflict** detection → **display pass** → per-time aggregation — and the whole thing is pure (the mit-library lookup is injected), so any surface can run it, not only the canvas hook. Colloquially the *survival math* — the long-standing phrase in prose and elsewhere in this glossary. The **Simple Timeline View** deliberately runs none of it.
+The pure, ordered computation that derives everything the **canvas** needs to answer "will the party survive?" — the per-time **damage chip** data (and the **Lethal** flags read off it) together with the active **Conflict** set. Owned by one domain module (`evaluate_timeline`, `crates/core/src/domain/evaluate_timeline.rs`); the app only caches its `TimelineEvaluation` per timeline revision (`crates/app/src/app/state.rs`). The steps run in order — **gating pass** → **Conflict** detection → **display pass** → per-time aggregation — and the whole thing is pure (the mit-library lookup is injected), so any surface can run it, not only the canvas. Colloquially the *survival math* — the long-standing phrase in prose and elsewhere in this glossary. The **Simple Timeline View** and the image export read its damage walk only to drop consumed barriers and blocked casts; they run no conflict or lethal display of their own.
 _Avoid_: damage pipeline, lethality engine, derived timeline (the former type name), derived bundle
 
 **Gating pass**:
@@ -234,7 +238,7 @@ The damage walk that produces the **damage chip** data, run by the **survival ev
 _Avoid_: render pass, final pass, damage pass
 
 **Schema version**:
-The integer at the root of a saved timeline file. The deserializer strict-rejects anything that doesn't match the current version — no migrators in tree — so now that the app has outside users, bumping it strands their saved files. The current value is the `TIMELINE_SCHEMA_VERSION` constant (`src/domain/types.ts`) — the source of truth; it was last bumped from `1` when `no_full_heal_slot_ids` was added to `BossAbilityInstance`.
+The integer at the root of a saved timeline file. The deserializer upgrades version 2 files on load (`crates/core/src/persistence/upgrade.rs`) and rejects any other version. The current value is the `TIMELINE_SCHEMA_VERSION` constant (`crates/core/src/domain/types.rs`) — the source of truth; it is `3` since the barrier, crit and per-instance override keys were added (`end_after_seconds`, `only_slot_ids`, `crit`, `amount`, slot `first_draw`).
 _Avoid_: file version, format version
 
 ### Canvas

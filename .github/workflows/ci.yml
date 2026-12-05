@@ -5,21 +5,25 @@ on:
     branches: [main]
   pull_request:
 
+# Windows only: the app is a Windows desktop application first, and the GPUI
+# Linux backend needs system libraries (wayland, xkbcommon, vulkan, ...) that
+# this project does not build against yet.
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v5
+      # The channel comes from rust-toolchain.toml (stable); this installs it
+      # together with the components used below.
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          node-version: 24
-          cache: npm
+          components: rustfmt, clippy
 
-      - run: npm ci
+      - uses: swatinem/rust-cache@v2
 
-      - run: npm run typecheck
+      - run: cargo fmt --all --check
 
-      - run: npx biome ci .
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
-      - run: npm test
+      - run: cargo test --workspace --locked
