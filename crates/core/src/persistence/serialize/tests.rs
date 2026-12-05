@@ -2379,9 +2379,11 @@ fn an_older_plain_file_loads_and_reserializes_as_the_same_file_at_version_3() {
     assert_eq!(
         serialize(&tl),
         // Windows checkouts may store the fixture with CRLF line endings.
-        PLAIN_V2
-            .replace("\r\n", "\n")
-            .replacen("\"schema_version\": 2,", "\"schema_version\": 3,", 1)
+        PLAIN_V2.replace("\r\n", "\n").replacen(
+            "\"schema_version\": 2,",
+            "\"schema_version\": 3,",
+            1
+        )
     );
 }
 
