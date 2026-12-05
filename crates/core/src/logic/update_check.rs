@@ -8,15 +8,15 @@ use serde::Deserialize;
 
 /// The update manifest of the latest published release.
 pub const UPDATE_MANIFEST_URL: &str =
-    "https://github.com/david-dorner/ffxiv-timeline-app/releases/latest/download/latest.json";
+    "https://github.com/david-dorner/ffxiv-timeline-reborn/releases/latest/download/latest.json";
 
 /// Where the user can download the installer by hand (failure fallback, portable copies).
 pub const LATEST_RELEASE_PAGE_URL: &str =
-    "https://github.com/david-dorner/ffxiv-timeline-app/releases/latest";
+    "https://github.com/david-dorner/ffxiv-timeline-reborn/releases/latest";
 
 /// Only installers hosted by the project repository are downloaded.
 pub const UPDATE_DOWNLOAD_PREFIX: &str =
-    "https://github.com/david-dorner/ffxiv-timeline-app/releases/download/";
+    "https://github.com/david-dorner/ffxiv-timeline-reborn/releases/download/";
 
 /// The platform entry of the manifest this build looks for.
 pub const UPDATE_PLATFORM: &str = "windows-x86_64";
@@ -178,7 +178,7 @@ mod tests {
         )
     }
 
-    const GOOD_URL: &str = "https://github.com/david-dorner/ffxiv-timeline-app/releases/download/v1.3.0/FFXIV-Timeline_1.3.0_x64-setup.exe";
+    const GOOD_URL: &str = "https://github.com/david-dorner/ffxiv-timeline-reborn/releases/download/v1.3.0/FFXIV-Timeline_1.3.0_x64-setup.exe";
 
     #[test]
     fn newer_versions_compare_numerically() {
@@ -253,7 +253,7 @@ mod tests {
             "installer outside the repository"
         );
         let lookalike =
-            "https://github.com/david-dorner/ffxiv-timeline-app/releases/downloadx/a.exe";
+            "https://github.com/david-dorner/ffxiv-timeline-reborn/releases/downloadx/a.exe";
         assert!(parse_manifest(&manifest("1.3.0", "c2ln", lookalike)).is_none());
         let not_exe = format!("{UPDATE_DOWNLOAD_PREFIX}v1.3.0/setup.zip");
         assert!(

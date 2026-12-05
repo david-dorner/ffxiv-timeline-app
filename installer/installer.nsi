@@ -60,7 +60,7 @@ RequestExecutionLevel user
 !define DISPLAYNAME "FFXIV Timeline Reborn"
 !define BUNDLEID "app.ffxivtimeline"
 !define MAINBINARYNAME "ffxiv-timeline"
-!define HOMEPAGE "https://github.com/david-dorner/ffxiv-timeline-app"
+!define HOMEPAGE "https://github.com/david-dorner/ffxiv-timeline-reborn"
 !define WINDOWSUNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall"
 !define UNINSTKEY "${WINDOWSUNINSTKEY}\${PRODUCTNAME}"
 !define MANUKEY "Software\${MANUFACTURER}"

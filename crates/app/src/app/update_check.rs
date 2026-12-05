@@ -190,7 +190,7 @@ mod tests {
         )
     }
 
-    const REPO_URL: &str = "https://github.com/david-dorner/ffxiv-timeline-app/releases/download/v99.0.0/FFXIV-Timeline_99.0.0_x64-setup.exe";
+    const REPO_URL: &str = "https://github.com/david-dorner/ffxiv-timeline-reborn/releases/download/v99.0.0/FFXIV-Timeline_99.0.0_x64-setup.exe";
 
     #[test]
     fn only_a_newer_release_is_announced() {

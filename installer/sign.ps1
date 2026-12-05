@@ -25,7 +25,7 @@ param(
     # Text file with the release notes; empty notes when omitted.
     [string]$NotesFile,
     # GitHub repository that hosts the release.
-    [string]$Repo = 'david-dorner/ffxiv-timeline-app',
+    [string]$Repo = 'david-dorner/ffxiv-timeline-reborn',
     # Secret key file, used when UPDATER_SIGNING_KEY is not set.
     [string]$KeyFile,
     # The public key (base64 line of the .pub file); keep in step with the app.

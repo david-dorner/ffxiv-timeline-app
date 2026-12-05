@@ -42,7 +42,7 @@ use super::{
 };
 
 /// The project page opened by Help > View on GitHub.
-pub const GITHUB_URL: &str = "https://github.com/david-dorner/ffxiv-timeline-app";
+pub const GITHUB_URL: &str = "https://github.com/david-dorner/ffxiv-timeline-reborn";
 
 /// The generic message for anything that is not one of the three file errors (a store
 /// error raised while replacing the boss abilities).

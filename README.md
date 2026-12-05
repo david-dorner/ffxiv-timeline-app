@@ -15,7 +15,7 @@ Local desktop app for building and planning FFXIV raid timelines with drag-and-d
 
 *The Canvas view: boss abilities across the top, one lane per mitigation for each job in the roster.*
 
-> **NOTE:** FFXIV Timeline Reborn is a fork of [rmoskwa/ffxiv-timeline-app](https://github.com/rmoskwa/ffxiv-timeline-app) (FFXIV Timeline), ported from the React/Tauri web app to the [GPUI](https://www.gpui.rs) framework in Rust. Planned updates are tracked on the [Issues page](https://github.com/david-dorner/ffxiv-timeline-app/issues). Please feel free to offer suggestions (and complain about bugs!)
+> **NOTE:** FFXIV Timeline Reborn is a fork of [rmoskwa/ffxiv-timeline-app](https://github.com/rmoskwa/ffxiv-timeline-app) (FFXIV Timeline), ported from the React/Tauri web app to the [GPUI](https://www.gpui.rs) framework in Rust. Planned updates are tracked on the [Issues page](https://github.com/david-dorner/ffxiv-timeline-reborn/issues). Please feel free to offer suggestions (and complain about bugs!)
 
 ## Features
 
@@ -37,7 +37,7 @@ See the mitigation documentation [here.](docs/mitigation-data.md)
 
 ## Quickstart
 
-1. Download the latest installer from the [Releases page](https://github.com/david-dorner/ffxiv-timeline-app/releases/latest)
+1. Download the latest installer from the [Releases page](https://github.com/david-dorner/ffxiv-timeline-reborn/releases/latest)
 2. Run the installer. It is not code-signed, so Windows SmartScreen may warn that the app is unrecognised: click **More info**, then **Run anyway**.
 3. Launch from the Start menu. The app updates itself: it checks for updates on launch and prompts you when a new version is available.
 
@@ -55,8 +55,8 @@ Built with [Rust](https://www.rust-lang.org) and the [GPUI](https://www.gpui.rs)
 2. Install Microsoft C++ Build Tools: Visual Studio 2022 or newer with "Desktop development with C++", or the standalone Build Tools.
 3. Clone the repository and run the app:
    ```
-   git clone https://github.com/david-dorner/ffxiv-timeline-app.git
-   cd ffxiv-timeline-app
+   git clone https://github.com/david-dorner/ffxiv-timeline-reborn.git
+   cd ffxiv-timeline-reborn
    cargo run -p ffxiv-timeline
    ```
    First build takes several minutes — Cargo compiles all GPUI and Rust deps. Subsequent runs are fast.
