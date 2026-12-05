@@ -1513,7 +1513,30 @@ impl RenderOnce for MitBar {
                             }
                         })
                         .on_click(move |_, _, cx| place_from_ghost(cx, &ghost, &cast))
-                        .child("+"),
+                        // Drawn as two bars: a "+" glyph sits off centre in the font's line box.
+                        .child(
+                            div()
+                                .relative()
+                                .size(px(8.0))
+                                .child(
+                                    div()
+                                        .absolute()
+                                        .left_0()
+                                        .top(px(3.0))
+                                        .w(px(8.0))
+                                        .h(px(2.0))
+                                        .bg(rgb_hex(theme::SELECTION)),
+                                )
+                                .child(
+                                    div()
+                                        .absolute()
+                                        .left(px(3.0))
+                                        .top_0()
+                                        .w(px(2.0))
+                                        .h(px(8.0))
+                                        .bg(rgb_hex(theme::SELECTION)),
+                                ),
+                        ),
                 );
             }
         }
